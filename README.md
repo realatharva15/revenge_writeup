@@ -2,7 +2,7 @@
 # Author: Atharva Bordavekar
 # Difficulty: Medium
 # Points: 
-# Vulnerabilities:
+# Vulnerabilities: SQLi, Credential Theft, Hash cracking, Command injection in systemd service file
 
 # Phase 1 - Reconnaissance:
 
