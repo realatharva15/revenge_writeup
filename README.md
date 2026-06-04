@@ -11,23 +11,28 @@ port scan:
 ```bash
 nmap -p- --min-rate=1000 <target_ip>
 ```
-PORT   STATE SERVICE
+`PORT   STATE SERVICE`
 
-22/tcp open  ssh
+`22/tcp open  ssh`
 
-80/tcp open  http
+`80/tcp open  http`
 
 so it is a classic web enumeration CTF. lets start fuzzing the web directories.
 
 ```bash
 gobuster dir -u http://<target_ip> -w /usr/share/wordlists/dirb/common.txt 
 ```
-admin                (Status: 200) [Size: 4983]
-contact              (Status: 200) [Size: 6906]
-index                (Status: 200) [Size: 8541]
-login                (Status: 200) [Size: 4980]
-products             (Status: 200) [Size: 7254]
-static               (Status: 301) [Size: 178] [--> http://10.49.175.150/static/]
+`admin                (Status: 200) [Size: 4983]`
+
+`contact              (Status: 200) [Size: 6906]`
+
+`index                (Status: 200) [Size: 8541]`
+
+`login                (Status: 200) [Size: 4980]`
+
+`products             (Status: 200) [Size: 7254]`
+
+`static               (Status: 301) [Size: 178] [--> http://10.49.175.150/static/]`
 
 
 the /admin and /login pages were my initial attack vectors but after hours of manual and automated enumeration, i could not find any vulnerability. tried IDOR, SQLis, XSS aswell as failed SSRF attempts but nothing worked. 
