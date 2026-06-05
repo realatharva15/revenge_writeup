@@ -81,7 +81,11 @@ lets use hashcat to crack the hash.
 # first save the hash in a file named admin.hash
 hashcat -m 3200 -a 0 admin.hash /usr/share/wordlists/rockyou.txt
 ```
-within a few minutes, the hash is cracked and we get the password. lets ssh into the machine with username as `server-admin`
+within a few minutes, the hash is cracked and we get the password.
+
+![hashcat](https://github.com/realatharva15/revenge_writeup/blob/main/images/hashcat.png)
+
+lets ssh into the machine with username as `server-admin`
 
 ```bash
 ssh server-admin@<target_ip> 
