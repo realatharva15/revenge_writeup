@@ -63,6 +63,8 @@ this revealed all the tables present in the duckyinc database. lets now dump all
 sqlmap -u http://<target_ip>/products/1 --batch -D duckyinc --dump
 ```
 
+# Phase 2 - Initial Foothold:
+
 now we have the credentials of the users along with the system_users. the username is in plaintext while the passwords are hashed. lets use online as well as offline tools to identify the hash type. in the `users` table the flag1 is found. our primary target will be the `server-admin` . i used the online hash identifier and found the exact hash-type. 
 
 ![hashidentifier]()
@@ -88,6 +90,8 @@ sudo -l
 ![sudoprivileges]()
 
 i used AI to research about this type of privilege escalation and found out some key insights. 
+
+# Phase 3 - Privilege Escalation:
 
 using sudoedit we can make changes to the systemd service file. a systemd service file defines how a background service (daemon) should start, stop, restart, and behave on a Linux system. now since we have the root level edit access over this service file, we can abuse it in such a way that we can get a reverse shell as root on our attacker machine.
 
